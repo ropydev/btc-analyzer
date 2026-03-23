@@ -1,5 +1,9 @@
 #! /bin/python
 
+# Author: Ronald Bello(bellcodev)
+# built with love
+
+
 import requests
 from datetime import datetime, date, timedelta
 import argparse
@@ -7,12 +11,23 @@ from rich.table import Table
 from rich.console import Console
 from rich.panel import Panel
 import plotext as plt
+import subprocess
 
 console = Console()
 
 
+greenColor = "[#11FF00]"
+blueColor = "[#0015FF]"
+orangeColor = "[#F7931A]"
+whiteColor = "[#FFFFFF]"
+redColor = "[#FF0000]"
+
+
 def parseArgs():
-    parser = argparse.ArgumentParser(add_help=False)
+    parser = argparse.ArgumentParser(
+        description="Una herramienta ideal para analizar Bitcoin confiablemente.",
+        usage="python btc_analizer.py [-n INT] [-i HASH] [-g INT] [-s COIN]",
+    )
     parser.add_argument(
         "-n", "--num", help="Numero de las ultimas transacciones a mostrar.", type=int
     )
@@ -34,10 +49,10 @@ def btcAnalizer(n: int):
     ).json()
     txs = data["txs"][:n]
     table = Table(title="Transacciones BTC")
-    table.add_column("HASH", style="#0015FF")
-    table.add_column("BTC", style="#F7931A")
-    table.add_column("USD", style="#00A86B")
-    table.add_column("HORA", style="#FFFFFF")
+    table.add_column("HASH", style=blueColor)
+    table.add_column("BTC", style=orangeColor)
+    table.add_column("USD", style=greenColor)
+    table.add_column("HORA", style=whiteColor)
     for tx in txs:
         tx_id = tx["hash"]
         btc_value = tx["out"][0]["value"] / 100000000
@@ -65,13 +80,13 @@ def inspect(txHash: str):
             f"Comision total pagada: {feebtc:.8f} BTC\n"
             f"Estado: {status}\n"
             f"Origen: {data['inputs'][0]['prev_out'].get('addr', 'Desconocido')}\n",
-            border_style="#1384e8",
+            border_style=blueColor,
         )
     )
     console.print(
         Panel(
             f"{p}" f"\nMonto total enviado: {totalValue / 100000000} BTC",
-            border_style="#1384e8",
+            border_style=blueColor,
         )
     )
 
@@ -93,9 +108,6 @@ def btcGraphic(n: str):
 
 
 def stats(coin: str):
-    R = "[#FF0000]"
-    G = "[#11ff00]"
-    W = "[#FFFFFF]"
     coins = []
     with open("coins.txt", "r") as f:
         coins = f.readlines()
@@ -123,42 +135,63 @@ def stats(coin: str):
             table.add_row(
                 days[i],
                 f"{prices[i]:,.2f}",
-                f"{R+str(diff_pct) if float(diff_pct) < 0 else G+'+'+str(diff_pct)}%{W}",
+                f"{redColor+str(diff_pct) if float(diff_pct) < 0 else greenColor+'+'+str(diff_pct)}%{whiteColor}",
             )
         console.print(table)
     else:
         console.print(
-            "[#FF0000][-][#FFFFFF] Moneda inválida. Opciones: " + " ".join(coinsref)
+            redColor
+            + "[-]"
+            + whiteColor
+            + " Moneda inválida. Opciones: "
+            + " ".join(coinsref)
         )
 
 
-try:
-    args = parseArgs()
-    if args.num and all(not i for i in (args.stats, args.inspect, args.graphic)):
-        btcAnalizer(args.num)
-    elif args.inspect and all(not i for i in (args.num, args.stats, args.graphic)):
-        inspect(args.inspect)
-    elif args.graphic and all(not i for i in (args.num, args.inspect, args.stats)):
-        btcGraphic(args.graphic)
-    elif args.stats and all(not i for i in (args.num, args.inspect, args.graphic)):
-        stats(args.stats)
-    else:
+def main():
+    try:
+        args = parseArgs()
+        if args.num and all(not i for i in (args.stats, args.inspect, args.graphic)):
+            btcAnalizer(args.num)
+        elif args.inspect and all(not i for i in (args.num, args.stats, args.graphic)):
+            inspect(args.inspect)
+        elif args.graphic and all(not i for i in (args.num, args.inspect, args.stats)):
+            btcGraphic(args.graphic)
+        elif args.stats and all(not i for i in (args.num, args.inspect, args.graphic)):
+            stats(args.stats)
+        else:
+            console.print(
+                redColor
+                + "[-]"
+                + whiteColor
+                + " Argumentos invalidos. Ej: -n <int>      -i <hash>      -g <int>"
+            )
+    except requests.exceptions.ConnectionError:
         console.print(
-            "[#FF0000][-][#FFFFFF] Argumentos invalidos. Ej: -n <int>      -i <hash>      -g <int>"
+            redColor
+            + "[-]"
+            + whiteColor
+            + " Fallo de conexion, revisa tu conexion a internet y si tienes acceso a la web."
         )
-except requests.exceptions.ConnectionError:
-    console.print(
-        "[#FF0000][-][#FFFFFF] Fallo de conexion, revisa tu conexion a internet y si tienes acceso a la web."
-    )
-except requests.exceptions.ConnectTimeout:
-    console.print("[#FF0000][-][#FFFFFF] Tiempo de conexion vencido.")
-except requests.exceptions.ProxyError:
-    console.print("[#FF0000][-][#FFFFFF] Error con el Proxy.")
-except requests.exceptions.SSLError:
-    console.print("[#FF0000][-][#FFFFFF] Fallo de conexion segura.")
-except requests.exceptions.Timeout:
-    console.print(
-        "[#FF0000][-][#FFFFFF] Tiempo de espera terminado, revise su conexion."
-    )
-except KeyboardInterrupt:
-    console.print("\n\n[#676af6]Programa Interrumpido por el usuario[#FFFFFF]")
+    except requests.exceptions.ConnectTimeout:
+        console.print(redColor + "[-]" + whiteColor + " Tiempo de conexion vencido.")
+    except requests.exceptions.ProxyError:
+        console.print(redColor + "[-]" + whiteColor + " Error con el Proxy.")
+    except requests.exceptions.SSLError:
+        console.print(redColor + "[-]" + whiteColor + " Fallo de conexion segura.")
+    except requests.exceptions.Timeout:
+        console.print(
+            redColor
+            + "[-]"
+            + whiteColor
+            + " Tiempo de espera terminado, revise su conexion."
+        )
+    except KeyboardInterrupt:
+        console.print(
+            "\n\n" + redColor + "Programa Interrumpido por el usuario." + whiteColor
+        )
+    except Exception as e:
+        console.print(redColor + "[-]" + whiteColor + " Error inesperado: " + str(e))
+
+
+main()

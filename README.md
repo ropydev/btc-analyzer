@@ -1,29 +1,142 @@
+<p align="center"><a><img title="Built With Love" src="https://forthebadge.com/images/badges/built-with-love.svg"> </a>
+
 # BTC Analizer
 
-BTC Analizer es una herramienta en **Python** que permite consultar y analizar las últimas transacciones no confirmadas de la red **Bitcoin** usando la API pública de [Blockchain.com](https://www.blockchain.com/).
+**BTC Analizer** es una herramienta de consola creada en **Python** ideal para analizar bitcoin confiablemente y con informacion actual. Cuenta con multiples funciones aparte de ser muy facil e intuitiva de usar es bastante atractiva visualmente, cuenta con colores, tablas, paneles y de mas cosas utilizando ASCII Art para hacerla mas atractiva aun siendo en consola. Cuenta con varias funciones indispensables para analizar **Bitcoin** utilizando distintas **APIs** de distintos proveedores (ninguna necesita API Key hasta el momento y son gratuitas). La tool tiene un manejo de errores bastante preciso para que el programa no se caiga con errores de conexion, proxy o algun error inesperado.
 
----
+## Requires
 
-<img width="1059" height="474" alt="screenshot" src="https://github.com/user-attachments/assets/5c1d7c46-7141-40ee-9933-1d6d533e3a77" />
+```
+python3
+requests==2.33.1
+datetime
+argparse
+rich==15.0.0
+plotext==5.3.2
+os
+```
 
+## APIs
 
-## Características
-- Obtiene las últimas transacciones de BTC en tiempo real.
-- Muestra:
-  - **Hash de la transacción**
-  - **Cantidad en BTC**
-  - **Valor en USD**
-  - **Hora de la transacción**
-- Presentación de resultados en una **tabla estética**.
-- Compatible con **Linux y cualquier entorno con Python 3**.
+Ultimo precio de **Bitcoin**
 
----
+```
+https://blockchain.info/ticker
+```
 
-## Instalación y Uso
+Ultimas transacciones
+
+```
+https://blockchain.info/unconfirmed-transactions?format=json
+```
+
+Inspeccionar Hash de Transaccion
+
+```
+https://blockchain.info/rawtx/{hash}
+```
+
+Ultimos precios de **Bitcoin**
+
+```
+https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency={coin}&days={n}
+```
+
+Precio de **Bitcoin** dia exacto
+
+```
+https://api.coingecko.com/api/v3/coins/bitcoin/history?date={date}&localization=false
+```
+
+## Funciones
+
+### Ultimas **Transacciones**
+
+La herramienta permite ver las ultimas N transacciones de la red de **Bitcoin**<br>
+
+Muestra:
+
+- **Hash** de la transaccion realizada
+- Cantidad de **Bitcoins** enviada
+- El equivalente a esas **Bitcoins** en **USD**
+- **Hora** de la transaccion
+
+Uso:
 
 ```bash
-git clone https://github.com/bellcodev/btc-analizer.git
-cd btc-analizer
-pip install -r requirements.txt
-python main.py -n 20
+$ python btc_analizer.py -n 20
+$ python btc_analizer.py --num 20
 ```
+
+Para ello se usa el argumento **-n** o **--num** y seguido de el un numero del _0_ al _100_ que serian las transacciones a mostrar
+
+### **Inspeccion** de Hash
+
+Esta funcion permite ver informacion relevante sobre un hash de transaccion
+
+Muestra:
+
+- **Hash** de la transaccion
+- **Comision** cobrada por la plataforma
+- Si ya fue **confirmada** o no
+- **Origen** de donde vino
+- Cuantos **destinos** tuvo la transaccion y cuantas **Bitcoin** recibio cada uno
+- **Monto** total enviado en **Bitcoin**
+
+Uso:
+
+```bash
+$ python btc_analizer.py -i a1b2c3d4e5f6g7h8
+$ python btc_analizer.py --inspect
+```
+
+Para ello se usa el argumento **-i** o **--inspect** y seguido de el, el hash de la transaccion a inspecionar
+
+### Grafica de precios
+
+Esta funcion permite ver una grafica en consola sobre los precios de **Bitcoin** los ultimos N dias
+
+Uso:
+
+```bash
+$ python btc_analizer.py -g 30
+$ python btc_analizer.py --graphic 30
+```
+
+Para ello se usa el argumento **-g** o **--graphic** y seguido de el un numero que serian los ultimos N dias
+
+### Estadisticas
+
+Esta funcion mestra una tabla con los ultimos precios de **Bitcoin** en la moneda deseada y su porciento de subida con respecto al dia anterior
+
+Uso:
+
+```bash
+$ python btc_analizer.py -s usd
+$ python btc_analizer.py --stats usd
+```
+
+Para ello se usa el argumento **-s** o **--stats** y seguido de el la moneda en la que mostrar el cambio, hay disponibles mas de 60 monedas entre las que se encuentran otras **Criptomonedas** y **Monedas** de paises como _USD_, _EUR_, _MXN_, _ARS_ etc...
+
+### Todas las opciones
+
+```bash
+$ python btc_analizer.py [-n NUM] [-i HASH] [-g NUM] [-s COIN]
+```
+
+## Instalacion
+
+```bash
+$ git clone https://github.com/bellcodev/btc-analizer.git
+$ cd btc-analizer
+$ pip install -r requirements.txt
+```
+
+**Se instala automaticamente** ejecutando esos comandos los cuales clonan el repo en la carpeta actual, entran a la carpeta del repo e instalan las dependencias necesarias
+
+<p align="center">
+<h4 align="center">♨️ FOLLOW ♨️<h4 align="center">
+<a href="https://www.instagram.com/whoisronystar/"><img title="Instagram" src="https://img.shields.io/badge/instagram-%23E4405F.svg?&style=for-the-badge&logo=instagram&logoColor=white"></a>
+<a href="https://t.me/bellcodev"><img title="Telegram" src="https://img.shields.io/badge/Telegram-blue?style=for-the-badge&logo=Telegram"></a>
+<p><img title="Bitcoin" src="https://img.shields.io/badge/bitcoin-%23000000.svg?&style=for-the-badge&logo=bitcoin&logoColor=white">Address:</p>
+</p>
