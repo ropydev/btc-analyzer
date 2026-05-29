@@ -24,5 +24,6 @@ BTC Analizer es una herramienta en **Python** que permite consultar y analizar l
 ```bash
 git clone https://github.com/bellcodev/btc-analizer.git
 cd btc-analizer
+pip install -r requirements.txt
 python main.py -n 20
 ```
