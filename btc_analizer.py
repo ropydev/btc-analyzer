@@ -1,9 +1,5 @@
 #! /bin/python
 
-# Author: Ronald Bello(bellcodev)
-# built with love
-
-
 import requests
 from datetime import datetime, date, timedelta
 import argparse
@@ -39,6 +35,31 @@ def parseArgs():
     )
     parser.add_argument("-s", "--stats", help="Estadisticas de Bitcoin", type=str)
     return parser.parse_args()
+
+
+def errorHandler(error):
+    if isinstance(error, requests.exceptions.ConnectionError):
+        console.print(
+            redColor
+            + "[-]"
+            + whiteColor
+            + " Fallo de conexion, revisa tu conexion a internet y si tienes acceso a la web."
+        )
+    elif isinstance(error, requests.exceptions.ConnectTimeout):
+        console.print(redColor + "[-]" + whiteColor + " Tiempo de conexion vencido.")
+    elif isinstance(error, requests.exceptions.ProxyError):
+        console.print(redColor + "[-]" + whiteColor + " Error con el Proxy.")
+    elif isinstance(error, requests.exceptions.SSLError):
+        console.print(redColor + "[-]" + whiteColor + " Fallo de conexion segura.")
+    elif isinstance(error, requests.exceptions.Timeout):
+        console.print(
+            redColor
+            + "[-]"
+            + whiteColor
+            + " Tiempo de espera terminado, revise su conexion."
+        )
+    else:
+        console.print("[red][-][white] Error inesperado: " + str(error))
 
 
 def btcAnalizer(n: int):
@@ -145,52 +166,3 @@ def stats(coin: str):
             + " Moneda inválida. Opciones: "
             + " ".join(coinsref)
         )
-
-
-def main():
-    try:
-        args = parseArgs()
-        if args.num and all(not i for i in (args.stats, args.inspect, args.graphic)):
-            btcAnalizer(args.num)
-        elif args.inspect and all(not i for i in (args.num, args.stats, args.graphic)):
-            inspect(args.inspect)
-        elif args.graphic and all(not i for i in (args.num, args.inspect, args.stats)):
-            btcGraphic(args.graphic)
-        elif args.stats and all(not i for i in (args.num, args.inspect, args.graphic)):
-            stats(args.stats)
-        else:
-            console.print(
-                redColor
-                + "[-]"
-                + whiteColor
-                + " Argumentos invalidos. Ej: -n <int>      -i <hash>      -g <int>"
-            )
-    except requests.exceptions.ConnectionError:
-        console.print(
-            redColor
-            + "[-]"
-            + whiteColor
-            + " Fallo de conexion, revisa tu conexion a internet y si tienes acceso a la web."
-        )
-    except requests.exceptions.ConnectTimeout:
-        console.print(redColor + "[-]" + whiteColor + " Tiempo de conexion vencido.")
-    except requests.exceptions.ProxyError:
-        console.print(redColor + "[-]" + whiteColor + " Error con el Proxy.")
-    except requests.exceptions.SSLError:
-        console.print(redColor + "[-]" + whiteColor + " Fallo de conexion segura.")
-    except requests.exceptions.Timeout:
-        console.print(
-            redColor
-            + "[-]"
-            + whiteColor
-            + " Tiempo de espera terminado, revise su conexion."
-        )
-    except KeyboardInterrupt:
-        console.print(
-            "\n\n" + redColor + "Programa Interrumpido por el usuario." + whiteColor
-        )
-    except Exception as e:
-        console.print(redColor + "[-]" + whiteColor + " Error inesperado: " + str(e))
-
-
-main()

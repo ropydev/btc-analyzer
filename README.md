@@ -77,8 +77,8 @@ Muestra:
 Uso:
 
 ```bash
-$ python btc_analizer.py -n 20
-$ python btc_analizer.py --num 20
+$ python main.py -n 20
+$ python main.py --num 20
 ```
 
 Para ello se usa el argumento **-n** o **--num** y seguido de el un numero del _0_ al _100_ que serian las transacciones a mostrar
@@ -103,8 +103,8 @@ Muestra:
 Uso:
 
 ```bash
-$ python btc_analizer.py -i a1b2c3d4e5f6g7h8
-$ python btc_analizer.py --inspect
+$ python main.py -i a1b2c3d4e5f6g7h8
+$ python main.py --inspect
 ```
 
 Para ello se usa el argumento **-i** o **--inspect** y seguido de el, el hash de la transaccion a inspecionar
@@ -120,8 +120,8 @@ Esta funcion permite ver una grafica en consola sobre los precios de **Bitcoin**
 Uso:
 
 ```bash
-$ python btc_analizer.py -g 30
-$ python btc_analizer.py --graphic 30
+$ python main.py -g 30
+$ python main.py --graphic 30
 ```
 
 Para ello se usa el argumento **-g** o **--graphic** y seguido de el un numero que serian los ultimos N dias
@@ -137,8 +137,8 @@ Esta funcion mestra una tabla con los ultimos precios de **Bitcoin** en la moned
 Uso:
 
 ```bash
-$ python btc_analizer.py -s usd
-$ python btc_analizer.py --stats usd
+$ python main.py -s usd
+$ python main.py --stats usd
 ```
 
 Para ello se usa el argumento **-s** o **--stats** y seguido de el la moneda en la que mostrar el cambio, hay disponibles mas de 60 monedas entre las que se encuentran otras **Criptomonedas** y **Monedas** de paises como _USD_, _EUR_, _MXN_, _ARS_ etc...
@@ -146,14 +146,15 @@ Para ello se usa el argumento **-s** o **--stats** y seguido de el la moneda en 
 ### Todas las opciones
 
 ```bash
-$ python btc_analizer.py [-n NUM] [-i HASH] [-g NUM] [-s COIN]
+$ python main.py [-n NUM] [-i HASH] [-g NUM] [-s COIN]
 ```
 
 ### Estructura
 
 ```
 .
-├── btc_analizer.py      # Archivo principal
+├── btc_analizer.py      # Libreria principal
+├── main.py              # Archivo principal
 ├── coins.txt            # Archivo necesario para stats()
 ├── LICENSE              # License del repositorio (MIT)
 ├── README.md            # README del repositorio
