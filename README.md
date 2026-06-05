@@ -149,6 +149,26 @@ Para ello se usa el argumento **-s** o **--stats** y seguido de el la moneda en 
 $ python btc_analizer.py [-n NUM] [-i HASH] [-g NUM] [-s COIN]
 ```
 
+### Estructura
+
+```
+.
+├── btc_analizer.py      # Archivo principal
+├── coins.txt            # Archivo necesario para stats()
+├── LICENSE              # License del repositorio (MIT)
+├── README.md            # README del repositorio
+├── requirements.txt     # Dependencias necesarias para el programa
+└── res                  # Directorio con imagenes de ejemplos reales
+    ├── bitcoin.png      # Imagen decorativa
+    ├── btcAnalizer.png  # Imagen ejemplo de la funcion btcAnalizer()
+    ├── graphic.png      # Imagen ejemplo de la funcion btcGraphic()
+    ├── inspect.png      # Imagen ejemplo de la funcion inspect()
+    └── stats.png        # Imagen ejemplo de la funcion stats()
+
+2 directorios, 10 archivos
+```
+Es estrictamente necesario el archivo coins.txt para el correcto funcionamiento de stats()
+
 ## Instalacion
 
 ```bash
