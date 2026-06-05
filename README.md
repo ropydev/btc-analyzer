@@ -1,6 +1,15 @@
 <p align="center"><a><img title="Built With Love" src="https://forthebadge.com/images/badges/built-with-love.svg"> </a>
 
+<p align="center">
+    <img src="res/bitcoin.png" width="250px" hight="50px">
+</p>
+
 # BTC Analizer
+
+<p align="center">
+<a href="https://github.com/bhikandeshmukh"><img title="Open Source" src="https://img.shields.io/badge/Open%20Source-%E2%99%A5-red" ></a>
+ <a href="https://github.com/bellcodev/"><img title="Stars" src="https://img.shields.io/github/stars/bellcodev/btc-analizer?style=social" ></a>
+</p>
 
 **BTC Analizer** es una herramienta de consola creada en **Python** ideal para analizar bitcoin confiablemente y con informacion actual. Cuenta con multiples funciones aparte de ser muy facil e intuitiva de usar es bastante atractiva visualmente, cuenta con colores, tablas, paneles y de mas cosas utilizando ASCII Art para hacerla mas atractiva aun siendo en consola. Cuenta con varias funciones indispensables para analizar **Bitcoin** utilizando distintas **APIs** de distintos proveedores (ninguna necesita API Key hasta el momento y son gratuitas). La tool tiene un manejo de errores bastante preciso para que el programa no se caiga con errores de conexion, proxy o algun error inesperado.
 
@@ -52,6 +61,10 @@ https://api.coingecko.com/api/v3/coins/bitcoin/history?date={date}&localization=
 
 ### Ultimas **Transacciones**
 
+<p align="center">
+    <img src="res/btcAnalizer.png" width="750px" hight="250px">
+</p>
+
 La herramienta permite ver las ultimas N transacciones de la red de **Bitcoin**<br>
 
 Muestra:
@@ -71,6 +84,10 @@ $ python btc_analizer.py --num 20
 Para ello se usa el argumento **-n** o **--num** y seguido de el un numero del _0_ al _100_ que serian las transacciones a mostrar
 
 ### **Inspeccion** de Hash
+
+<p align="center">
+    <img src="res/inspect.png" width="750px" hight="350px">
+</p>
 
 Esta funcion permite ver informacion relevante sobre un hash de transaccion
 
@@ -94,6 +111,10 @@ Para ello se usa el argumento **-i** o **--inspect** y seguido de el, el hash de
 
 ### Grafica de precios
 
+<p align="center">
+    <img src="res/graphic.png" width="750px" hight="350px">
+</p>
+
 Esta funcion permite ver una grafica en consola sobre los precios de **Bitcoin** los ultimos N dias
 
 Uso:
@@ -106,6 +127,10 @@ $ python btc_analizer.py --graphic 30
 Para ello se usa el argumento **-g** o **--graphic** y seguido de el un numero que serian los ultimos N dias
 
 ### Estadisticas
+
+<p align="center">
+    <img src="res/stats.png" width="750px" hight="350px">
+</p>
 
 Esta funcion mestra una tabla con los ultimos precios de **Bitcoin** en la moneda deseada y su porciento de subida con respecto al dia anterior
 
