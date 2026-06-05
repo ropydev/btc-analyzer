@@ -11,7 +11,6 @@ from rich.table import Table
 from rich.console import Console
 from rich.panel import Panel
 import plotext as plt
-import subprocess
 
 console = Console()
 
@@ -49,10 +48,10 @@ def btcAnalizer(n: int):
     ).json()
     txs = data["txs"][:n]
     table = Table(title="Transacciones BTC")
-    table.add_column("HASH", style=blueColor)
-    table.add_column("BTC", style=orangeColor)
-    table.add_column("USD", style=greenColor)
-    table.add_column("HORA", style=whiteColor)
+    table.add_column("HASH", style="#0015FF")
+    table.add_column("BTC", style="#F7931A")
+    table.add_column("USD", style="#11FF00")
+    table.add_column("HORA", style="#FFFFFF")
     for tx in txs:
         tx_id = tx["hash"]
         btc_value = tx["out"][0]["value"] / 100000000
@@ -80,13 +79,13 @@ def inspect(txHash: str):
             f"Comision total pagada: {feebtc:.8f} BTC\n"
             f"Estado: {status}\n"
             f"Origen: {data['inputs'][0]['prev_out'].get('addr', 'Desconocido')}\n",
-            border_style=blueColor,
+            border_style="#0015FF",
         )
     )
     console.print(
         Panel(
             f"{p}" f"\nMonto total enviado: {totalValue / 100000000} BTC",
-            border_style=blueColor,
+            border_style="#0015FF",
         )
     )
 
