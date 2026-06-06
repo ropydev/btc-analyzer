@@ -1,8 +1,5 @@
 #!/bin/python
 
-# Author: Ronald Bello(bellcodev)
-# built with love
-
 # Este es el archivo principal, el que lleva
 # toda la logica de funcionamiento al igual
 # que el manejo de errores preciso.
@@ -10,7 +7,7 @@
 # legibilidad y mas facil para el desarrollador
 # seguir mejorandolo
 
-from btc_analizer import parseArgs, btcAnalizer, inspect, btcGraphic, stats, console, errorHandler, redColor, whiteColor
+from btc_analizer import parseArgs, btcAnalizer, inspect, btcGraphic, stats, console, errorHandler, detectLib, redColor, whiteColor
 
 def main():
     try:

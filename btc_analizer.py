@@ -1,4 +1,32 @@
-#! /bin/python
+# Author: Ronald Bello(bellcodev)
+# built with love
+
+import importlib
+import os
+import subprocess
+import sys
+
+libs = ["requests", "rich", "plotext", "colorama"]
+
+def installLib(dep):
+    print(f"\033[33m [!] Instalando {dep}...\033[0m")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", dep])
+
+def detectLib():
+    f = [l for l in libs if importlib.util.find_spec(l) is None]
+
+    if f:
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            print("\033[34m [*] Ejecutado como root/sudo\033[0m")
+            print("Dependencias faltantes:", ", ".join(f))
+            for d in f:
+                installLib(d)
+        else:
+            print("\033[31m [-] Faltan dependencias, instálalas con pip:\033[0m")
+            print("pip install " + " ".join(f))
+            sys.exit(1)
+
+detectLib()
 
 import requests
 from datetime import datetime, date, timedelta
@@ -35,7 +63,6 @@ def parseArgs():
     )
     parser.add_argument("-s", "--stats", help="Estadisticas de Bitcoin", type=str)
     return parser.parse_args()
-
 
 def errorHandler(error):
     if isinstance(error, requests.exceptions.ConnectionError):
