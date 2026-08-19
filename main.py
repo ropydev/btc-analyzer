@@ -7,7 +7,7 @@
 # legibilidad y mas facil para el desarrollador
 # seguir mejorandolo
 
-from btc_analizer import parseArgs, btcAnalizer, inspect, btcGraphic, stats, console, errorHandler, detectLib, redColor, whiteColor
+from btc_analizer import parseArgs, btcAnalizer, inspect, btcGraphic, stats, console, errorHandler, redColor, whiteColor
 
 def main():
     try:
